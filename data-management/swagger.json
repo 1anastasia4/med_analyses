@@ -1,0 +1,41 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "ЛабКонтроль — Data Management API",
+    "version": "1.0.0"
+  },
+  "host": "localhost:8080",
+  "basePath": "/",
+  "paths": {
+    "/api/analyses": {
+      "post": {
+        "summary": "Загрузить общий анализ крови",
+        "parameters": [
+          {"name": "patient_id", "in": "query", "required": true, "type": "integer"},
+          {"name": "hgb", "in": "query", "type": "number", "description": "Гемоглобин"},
+          {"name": "rbc", "in": "query", "type": "number", "description": "Эритроциты"},
+          {"name": "hct", "in": "query", "type": "number", "description": "Гематокрит"},
+          {"name": "mcv", "in": "query", "type": "number", "description": "MCV"},
+          {"name": "plt", "in": "query", "type": "number", "description": "Тромбоциты"},
+          {"name": "wbc", "in": "query", "type": "number", "description": "Лейкоциты"},
+          {"name": "neut", "in": "query", "type": "number", "description": "Нейтрофилы"},
+          {"name": "lymph", "in": "query", "type": "number", "description": "Лимфоциты"}
+        ],
+        "responses": {"200": {"description": "ok"}}
+      }
+    },
+    "/api/patients/{id}/analytics": {
+      "get": {
+        "summary": "Получить заключение (норма/патология)",
+        "parameters": [{"name": "id", "in": "path", "required": true, "type": "integer"}],
+        "responses": {"200": {"description": "ok"}}
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "Health",
+        "responses": {"200": {"description": "ok"}}
+      }
+    }
+  }
+}
