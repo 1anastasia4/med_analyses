@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package analytics.v1;
+
+option go_package = "med_analyses/api/proto/analytics/v1;analyticsv1";
+
+service AnalyticsService {
+  rpc GetAnalysisResult(GetAnalysisResultRequest) returns (GetAnalysisResultResponse);
+  rpc HealthCheck(HealthCheckRequest) returns (HealthCheckResponse);
+}
+
+message GetAnalysisResultRequest {
+  int64 analysis_id = 1;
+}
+
+message GetAnalysisResultResponse {
+  int64 analysis_id = 1;
+  string processing_status = 2;
+  string overall_status = 3;
+  string created_at = 4;
+  string summary = 5;
+}
+
+message HealthCheckRequest {}
+
+message HealthCheckResponse {
+  string status = 1;
+}

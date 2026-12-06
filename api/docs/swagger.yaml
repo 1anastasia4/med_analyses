@@ -1,0 +1,241 @@
+definitions:
+  med_analyses_services_data-service_internal_models.Analysis:
+    properties:
+      created_at:
+        type: string
+      hct:
+        type: number
+      hgb:
+        type: number
+      id:
+        type: integer
+      lymph:
+        type: number
+      mcv:
+        type: number
+      neut:
+        type: number
+      patient_id:
+        type: integer
+      plt:
+        type: number
+      processed_at:
+        type: string
+      rbc:
+        type: number
+      status:
+        type: string
+      wbc:
+        type: number
+    type: object
+  med_analyses_services_data-service_internal_models.AnalysisCreateRequest:
+    properties:
+      hct:
+        type: number
+      hgb:
+        type: number
+      lymph:
+        type: number
+      mcv:
+        type: number
+      neut:
+        type: number
+      plt:
+        type: number
+      rbc:
+        type: number
+      wbc:
+        type: number
+    required:
+    - hct
+    - hgb
+    - lymph
+    - mcv
+    - neut
+    - plt
+    - rbc
+    - wbc
+    type: object
+  med_analyses_services_data-service_internal_models.ErrorResponse:
+    properties:
+      error:
+        type: string
+    type: object
+  med_analyses_services_data-service_internal_models.Patient:
+    properties:
+      birth_date:
+        type: string
+      created_at:
+        type: string
+      full_name:
+        type: string
+      gender:
+        type: string
+      id:
+        type: integer
+    type: object
+  med_analyses_services_data-service_internal_models.PatientCreateRequest:
+    properties:
+      birth_date:
+        type: string
+      full_name:
+        type: string
+      gender:
+        enum:
+        - MALE
+        - FEMALE
+        type: string
+    required:
+    - birth_date
+    - full_name
+    - gender
+    type: object
+info:
+  contact: {}
+paths:
+  /api/v1/analyses/{id}:
+    get:
+      parameters:
+      - description: Analysis ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/med_analyses_services_data-service_internal_models.Analysis'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/med_analyses_services_data-service_internal_models.ErrorResponse'
+      summary: Get analysis
+      tags:
+      - analyses
+  /api/v1/analyses/{id}/result:
+    get:
+      parameters:
+      - description: Analysis ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/med_analyses_services_data-service_internal_models.ErrorResponse'
+      summary: Get analysis result via gRPC
+      tags:
+      - analyses
+  /api/v1/patients:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Patient data
+        in: body
+        name: patient
+        required: true
+        schema:
+          $ref: '#/definitions/med_analyses_services_data-service_internal_models.PatientCreateRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/med_analyses_services_data-service_internal_models.Patient'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/med_analyses_services_data-service_internal_models.ErrorResponse'
+      summary: Create patient
+      tags:
+      - patients
+  /api/v1/patients/{id}:
+    get:
+      parameters:
+      - description: Patient ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/med_analyses_services_data-service_internal_models.Patient'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/med_analyses_services_data-service_internal_models.ErrorResponse'
+      summary: Get patient
+      tags:
+      - patients
+  /api/v1/patients/{id}/analyses:
+    get:
+      parameters:
+      - description: Patient ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/med_analyses_services_data-service_internal_models.Analysis'
+            type: array
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/med_analyses_services_data-service_internal_models.ErrorResponse'
+      summary: Get patient analyses
+      tags:
+      - patients
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Patient ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Analysis indicators
+        in: body
+        name: analysis
+        required: true
+        schema:
+          $ref: '#/definitions/med_analyses_services_data-service_internal_models.AnalysisCreateRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/med_analyses_services_data-service_internal_models.Analysis'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/med_analyses_services_data-service_internal_models.ErrorResponse'
+      summary: Create analysis
+      tags:
+      - analyses
+swagger: "2.0"
