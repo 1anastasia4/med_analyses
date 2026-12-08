@@ -11,13 +11,22 @@ import (
 	"med_analyses/services/data-service/internal/repository"
 )
 
+type DataServiceInterface interface {
+	CreatePatient(ctx context.Context, req models.PatientCreateRequest) (*models.Patient, error)
+	GetPatient(ctx context.Context, id int64) (*models.Patient, error)
+	CreateAnalysis(ctx context.Context, patientID int64, req models.AnalysisCreateRequest) (*models.Analysis, error)
+	GetAnalysis(ctx context.Context, id int64) (*models.Analysis, error)
+	GetPatientAnalyses(ctx context.Context, patientID int64) ([]*models.Analysis, error)
+	RetryPending(ctx context.Context) error
+}
+
 type DataService struct {
 	patientRepo  repository.PatientRepository
 	analysisRepo repository.AnalysisRepository
 	producer     producer.KafkaProducer
 }
 
-func NewDataService(pr repository.PatientRepository, ar repository.AnalysisRepository, prod producer.KafkaProducer) *DataService {
+func NewDataService(pr repository.PatientRepository, ar repository.AnalysisRepository, prod producer.KafkaProducer) DataServiceInterface {
 	return &DataService{
 		patientRepo:  pr,
 		analysisRepo: ar,
@@ -50,7 +59,6 @@ func (s *DataService) GetPatient(ctx context.Context, id int64) (*models.Patient
 }
 
 func (s *DataService) CreateAnalysis(ctx context.Context, patientID int64, req models.AnalysisCreateRequest) (*models.Analysis, error) {
-	// Validate patient exists
 	_, err := s.patientRepo.GetByID(ctx, patientID)
 	if err != nil {
 		return nil, fmt.Errorf("patient not found: %w", err)
@@ -77,7 +85,6 @@ func (s *DataService) CreateAnalysis(ctx context.Context, patientID int64, req m
 		return nil, fmt.Errorf("create analysis: %w", err)
 	}
 
-	// Publish to Kafka
 	if err := s.producer.PublishAnalysisCreated(ctx, a.ID); err != nil {
 		log.Printf("Warning: failed to publish Kafka event for analysis %d: %v (will be retried by background job)", a.ID, err)
 	} else {

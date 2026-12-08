@@ -50,7 +50,7 @@ func main() {
 	redisCache := cache.NewRedisCache(redisAddr, redisPass, 0)
 	defer redisCache.Close()
 
-	svc := service.NewAnalyticsService(analysisRepo, refRepo, resultRepo, redisCache)
+	svc := service.NewAnalyticsService(analysisRepo, refRepo, resultRepo, redisCache, nil)
 
 	lis, err := net.Listen("tcp", ":"+grpcPort)
 	if err != nil {

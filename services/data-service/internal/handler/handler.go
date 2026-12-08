@@ -17,12 +17,12 @@ import (
 )
 
 type Handler struct {
-	svc            *service.DataService
+	svc            service.DataServiceInterface
 	grpcClient     analyticsv1.AnalyticsServiceClient
 	grpcConn       *grpc.ClientConn
 }
 
-func NewHandler(svc *service.DataService, analyticsAddr string) (*Handler, error) {
+func NewHandler(svc service.DataServiceInterface, analyticsAddr string) (*Handler, error) {
 	conn, err := grpc.Dial(analyticsAddr, grpc.WithTransportCredentials(insecure.NewCredentials()))
 	if err != nil {
 		return nil, fmt.Errorf("grpc dial: %w", err)
@@ -50,6 +50,7 @@ func (h *Handler) Routes() chi.Router {
 	return r
 }
 
+
 func (h *Handler) CreatePatient(w http.ResponseWriter, r *http.Request) {
 	var req models.PatientCreateRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
@@ -68,6 +69,7 @@ func (h *Handler) CreatePatient(w http.ResponseWriter, r *http.Request) {
 	}
 	respondJSON(w, http.StatusCreated, p)
 }
+
 
 func (h *Handler) GetPatient(w http.ResponseWriter, r *http.Request) {
 	id, err := strconv.ParseInt(chi.URLParam(r, "id"), 10, 64)
@@ -102,6 +104,7 @@ func (h *Handler) CreateAnalysis(w http.ResponseWriter, r *http.Request) {
 	}
 	respondJSON(w, http.StatusCreated, a)
 }
+
 
 func (h *Handler) GetAnalysis(w http.ResponseWriter, r *http.Request) {
 	id, err := strconv.ParseInt(chi.URLParam(r, "id"), 10, 64)
@@ -142,6 +145,7 @@ func (h *Handler) GetAnalysisResult(w http.ResponseWriter, r *http.Request) {
 	}
 	respondJSON(w, http.StatusOK, result)
 }
+
 
 func (h *Handler) GetPatientAnalyses(w http.ResponseWriter, r *http.Request) {
 	id, err := strconv.ParseInt(chi.URLParam(r, "id"), 10, 64)

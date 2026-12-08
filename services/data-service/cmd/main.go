@@ -13,7 +13,7 @@ import (
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
 	httpSwagger "github.com/swaggo/http-swagger"
-	_ "med_analyses/api/docs"
+	_ "med_analyses/api/docs" // generated docs
 
 	"med_analyses/services/data-service/internal/handler"
 	"med_analyses/services/data-service/internal/producer"
@@ -70,6 +70,7 @@ func main() {
 		httpSwagger.URL("/swagger/doc.json"),
 	))
 
+	// Background retry for pending
 	go func() {
 		ticker := time.NewTicker(30 * time.Second)
 		defer ticker.Stop()

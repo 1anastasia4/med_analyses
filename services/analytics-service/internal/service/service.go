@@ -11,12 +11,21 @@ import (
 	"med_analyses/services/analytics-service/internal/repository"
 )
 
+type AnalyticsServiceInterface interface {
+	ProcessAnalysis(ctx context.Context, analysisID int64) error
+	GetResult(ctx context.Context, analysisID int64) (*models.Result, string, error)
+}
+
+type MLAnalyzer interface {
+	Analyze(gender string, indicators map[string]float64, references map[string]*models.ReferenceValue) (string, string)
+}
+
 type AnalyticsService struct {
 	analysisRepo repository.AnalysisRepository
 	refRepo      repository.ReferenceRepository
 	resultRepo   repository.ResultRepository
 	cache        cache.RedisCache
-	ml           *MLSimulator
+	ml           MLAnalyzer
 	cacheTTL     time.Duration
 }
 
@@ -25,13 +34,17 @@ func NewAnalyticsService(
 	rr repository.ReferenceRepository,
 	resRepo repository.ResultRepository,
 	c cache.RedisCache,
-) *AnalyticsService {
+	ml MLAnalyzer,
+) AnalyticsServiceInterface {
+	if ml == nil {
+		ml = NewMLSimulator()
+	}
 	return &AnalyticsService{
 		analysisRepo: ar,
 		refRepo:      rr,
 		resultRepo:   resRepo,
 		cache:        c,
-		ml:           NewMLSimulator(),
+		ml:           ml,
 		cacheTTL:     24 * time.Hour,
 	}
 }

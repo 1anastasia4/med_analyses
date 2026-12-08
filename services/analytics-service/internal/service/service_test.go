@@ -73,7 +73,7 @@ func TestProcessAnalysis_Normal(t *testing.T) {
 	rr := new(mockRefRepo)
 	resr := new(mockResultRepo)
 	c := new(mockCache)
-	svc := NewAnalyticsService(ar, rr, resr, c)
+	svc := NewAnalyticsService(ar, rr, resr, c, nil)
 
 	resr.On("Exists", mock.Anything, int64(1)).Return(false, nil)
 	ar.On("UpdateStatus", mock.Anything, int64(1), "PROCESSING", (*time.Time)(nil)).Return(nil)
@@ -104,7 +104,7 @@ func TestGetResult_CacheHit(t *testing.T) {
 	rr := new(mockRefRepo)
 	resr := new(mockResultRepo)
 	c := new(mockCache)
-	svc := NewAnalyticsService(ar, rr, resr, c)
+	svc := NewAnalyticsService(ar, rr, resr, c, nil)
 
 	cached := &models.Result{AnalysisID: 1, OverallStatus: "NORMAL", Summary: "ok"}
 	c.On("GetResult", mock.Anything, int64(1)).Return(cached, nil)

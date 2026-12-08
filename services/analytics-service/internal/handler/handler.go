@@ -11,10 +11,10 @@ import (
 
 type AnalyticsHandler struct {
 	analyticsv1.UnimplementedAnalyticsServiceServer
-	svc *service.AnalyticsService
+	svc service.AnalyticsServiceInterface
 }
 
-func NewAnalyticsHandler(svc *service.AnalyticsService) *AnalyticsHandler {
+func NewAnalyticsHandler(svc service.AnalyticsServiceInterface) *AnalyticsHandler {
 	return &AnalyticsHandler{svc: svc}
 }
 

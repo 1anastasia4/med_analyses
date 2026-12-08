@@ -14,7 +14,7 @@ func TestGetResult_CacheMiss_DBHit(t *testing.T) {
 	rr := new(mockRefRepo)
 	resr := new(mockResultRepo)
 	c := new(mockCache)
-	svc := NewAnalyticsService(ar, rr, resr, c)
+	svc := NewAnalyticsService(ar, rr, resr, c, nil)
 
 	c.On("GetResult", mock.Anything, int64(1)).Return(nil, nil)
 	resr.On("GetByAnalysisID", mock.Anything, int64(1)).Return(&models.Result{
@@ -33,7 +33,7 @@ func TestGetResult_NotReady(t *testing.T) {
 	rr := new(mockRefRepo)
 	resr := new(mockResultRepo)
 	c := new(mockCache)
-	svc := NewAnalyticsService(ar, rr, resr, c)
+	svc := NewAnalyticsService(ar, rr, resr, c, nil)
 
 	c.On("GetResult", mock.Anything, int64(1)).Return(nil, nil)
 	resr.On("GetByAnalysisID", mock.Anything, int64(1)).Return(nil, assert.AnError)
@@ -50,7 +50,7 @@ func TestProcessAnalysis_AlreadyExists(t *testing.T) {
 	rr := new(mockRefRepo)
 	resr := new(mockResultRepo)
 	c := new(mockCache)
-	svc := NewAnalyticsService(ar, rr, resr, c)
+	svc := NewAnalyticsService(ar, rr, resr, c, nil)
 
 	resr.On("Exists", mock.Anything, int64(1)).Return(true, nil)
 	err := svc.ProcessAnalysis(context.Background(), 1)

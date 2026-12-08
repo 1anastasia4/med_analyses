@@ -1,5 +1,6 @@
 .PHONY: up down restart logs test coverage swagger generate migrate seed
 
+# Use 'docker compose' (Compose V2 plugin). Fallback to docker-compose if needed.
 COMPOSE ?= docker compose
 
 up:

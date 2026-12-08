@@ -13,15 +13,14 @@ import (
 
 type KafkaConsumer struct {
 	reader  *kafka.Reader
-	service *service.AnalyticsService
+	service service.AnalyticsServiceInterface
 	brokers []string
 	topic   string
 }
 
-func NewKafkaConsumer(brokers []string, topic, groupID string, svc *service.AnalyticsService) *KafkaConsumer {
+func NewKafkaConsumer(brokers []string, topic, groupID string, svc service.AnalyticsServiceInterface) *KafkaConsumer {
 	log.Printf("[Kafka] Initializing consumer brokers=%v topic=%s group=%s", brokers, topic, groupID)
 
-	// Try to create topic (ignore error if exists)
 	if len(brokers) > 0 {
 		conn, err := kafka.Dial("tcp", brokers[0])
 		if err != nil {
