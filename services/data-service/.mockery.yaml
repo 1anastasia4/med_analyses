@@ -1,0 +1,8 @@
+packages:
+  med_analyses/data-service/internal/storage/patient:
+    config:
+      dir: "{{.InterfaceDir}}/mocks"
+      filename: "mocks.go"
+      pkgname: "mocks"
+    interfaces:
+      Repository:

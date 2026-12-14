@@ -7,18 +7,18 @@ import (
 	"time"
 
 	"github.com/segmentio/kafka-go"
-	"med_analyses/services/analytics-service/internal/models"
-	"med_analyses/services/analytics-service/internal/service"
+	"med_analyses/analytics-service/internal/models"
+	"med_analyses/analytics-service/internal/services/analyticsService"
 )
 
 type KafkaConsumer struct {
 	reader  *kafka.Reader
-	service service.AnalyticsServiceInterface
+	service analyticsService.AnalyticsServiceInterface
 	brokers []string
 	topic   string
 }
 
-func NewKafkaConsumer(brokers []string, topic, groupID string, svc service.AnalyticsServiceInterface) *KafkaConsumer {
+func NewKafkaConsumer(brokers []string, topic, groupID string, svc analyticsService.AnalyticsServiceInterface) *KafkaConsumer {
 	log.Printf("[Kafka] Initializing consumer brokers=%v topic=%s group=%s", brokers, topic, groupID)
 
 	if len(brokers) > 0 {

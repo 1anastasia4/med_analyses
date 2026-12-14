@@ -1,6 +1,5 @@
 .PHONY: up down restart logs test coverage swagger generate migrate seed
 
-# Use 'docker compose' (Compose V2 plugin). Fallback to docker-compose if needed.
 COMPOSE ?= docker compose
 
 up:
@@ -20,18 +19,21 @@ logs:
 	$(COMPOSE) logs -f
 
 test:
-	go test ./...
+	@echo "=== Testing data-service ==="
+	cd services/data-service && go test ./...
+	@echo "=== Testing analytics-service ==="
+	cd services/analytics-service && go test ./...
 
 coverage:
-	@echo "=== Coverage of business logic (service packages) ==="
-	go test -coverprofile=coverage.out \
-		./services/data-service/internal/service/... \
-		./services/analytics-service/internal/service/...
-	@echo ""
-	go tool cover -func=coverage.out | tail -15
-	@echo ""
-	@echo "Total business-logic coverage:"
-	@go tool cover -func=coverage.out | grep total
+	@echo "=== Coverage of business logic ==="
+	@cd services/data-service && go test -coverprofile=coverage.out ./internal/services/dataService > /dev/null 2>&1 && \
+		DATA=$$(go tool cover -func=coverage.out | grep total | awk '{print $$3}' | tr -d '%') && \
+		echo "data-service:       $$DATA%" && \
+	cd ../analytics-service && go test -coverprofile=coverage.out ./internal/services/analyticsService > /dev/null 2>&1 && \
+		ANALYTICS=$$(go tool cover -func=coverage.out | grep total | awk '{print $$3}' | tr -d '%') && \
+		echo "analytics-service:  $$ANALYTICS%" && \
+		echo "" && \
+		echo "Total (average):    $$(echo "scale=1; ($$DATA + $$ANALYTICS) / 2" | bc)%"
 
 swagger:
 	bash ./scripts/generate-swagger.sh

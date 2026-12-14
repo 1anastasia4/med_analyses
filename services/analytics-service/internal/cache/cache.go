@@ -7,7 +7,7 @@ import (
 	"time"
 
 	"github.com/redis/go-redis/v9"
-	"med_analyses/services/analytics-service/internal/models"
+	"med_analyses/analytics-service/internal/models"
 )
 
 type RedisCache interface {

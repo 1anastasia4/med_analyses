@@ -1,0 +1,13 @@
+grpc_port: 50051
+postgres:
+  host: postgres
+  port: 5432
+  user: postgres
+  password: postgres
+  db: labcontrol
+kafka:
+  brokers: kafka:9092
+  topic: analysis.created
+redis:
+  addr: redis:6379
+  password: ""
