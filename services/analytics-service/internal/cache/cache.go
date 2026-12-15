@@ -37,7 +37,7 @@ func (c *redisCache) key(analysisID int64) string {
 func (c *redisCache) GetResult(ctx context.Context, analysisID int64) (*models.Result, error) {
 	data, err := c.client.Get(ctx, c.key(analysisID)).Bytes()
 	if err == redis.Nil {
-		return nil, nil // cache miss
+		return nil, nil 
 	}
 	if err != nil {
 		return nil, fmt.Errorf("redis get: %w", err)

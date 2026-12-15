@@ -54,7 +54,6 @@ func (p *kafkaProducer) PublishAnalysisCreated(ctx context.Context, analysisID i
 		Value: data,
 	}
 
-	// Short timeout so the HTTP request doesn't hang
 	pubCtx, cancel := context.WithTimeout(ctx, 3*time.Second)
 	defer cancel()
 
